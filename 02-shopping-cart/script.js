@@ -6,3 +6,31 @@ const cart = [
 ];
 
 // Start coding here...
+
+ 
+
+const itemTotals = cart.map(item => ({
+  name: item.name,
+  total: item.price * item.quantity
+}));
+
+console.log("🧾 Item Totals:");
+itemTotals.forEach(({ name, total }) => {
+  console.log(`${name}: ₱${total}`);
+});
+
+
+const descriptions = cart.map(({ name, price }) => `${name} - ₱${price}`);
+
+console.log("\n📦 Item Descriptions:");
+descriptions.forEach(desc => {
+  console.log(desc);
+});
+
+
+const totalCartValue = cart.reduce(
+  (acc, { price, quantity }) => acc + price * quantity,
+  0
+);
+
+console.log(`\n💰 Total Cart Value: ₱${totalCartValue}`);

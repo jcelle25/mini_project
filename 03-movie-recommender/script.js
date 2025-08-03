@@ -7,3 +7,14 @@ const movies = [
 ];
 
 // Start coding here...
+
+const recommend = (movie, minRating = 8) => movie.rating >= minRating;
+
+const filteredMovies = movies.filter(movie => recommend(movie));
+
+const formattedMovies = filteredMovies.map(
+  ({ title, genre, rating }) => `${title} (${genre}) - ${rating} ⭐`
+);
+
+console.log("Recommended Movies:");
+formattedMovies.forEach(movie => console.log(movie));

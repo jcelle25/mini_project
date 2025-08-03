@@ -9,36 +9,32 @@ const students = [
 
 // Start coding here...
 
+
 function displayStudent({ name, grade = 0 }) {
   return `Student: ${name}, Grade: ${grade}`;
 }
 
 
-const uppercaseDiv = document.getElementById("uppercaseNames");
+console.log("Names Before and After Uppercasing:");
 students.forEach(student => {
-  const p = document.createElement("p");
-  p.textContent = student.name.toUpperCase();
-  uppercaseDiv.appendChild(p);
+  console.log(`Original: ${student.name}`);
+  console.log(`Updated : ${student.name.toUpperCase()}\n`);
 });
+console.log("-----------------------------------------------------");
 
-
-const topDiv = document.getElementById("topStudents");
 const topStudents = students.filter(s => (s.grade ?? 0) >= 85);
+console.log("Top Students (grade ≥ 85):");
 topStudents.forEach(student => {
-  const p = document.createElement("p");
-  p.textContent = `${student.name} - ${student.grade}`;
-  topDiv.appendChild(p);
+  console.log(`${student.name} - ${student.grade}`);
 });
-
+console.log("------------------------------------------------------");
 
 const total = students.reduce((sum, student) => sum + (student.grade ?? 0), 0);
 const average = total / students.length;
-document.getElementById("averageGrade").textContent = average.toFixed(2);
+console.log(`Average Grade: ${average.toFixed(2)}`);
+console.log("------------------------------------------------------");
 
-
-const studentDisplayDiv = document.getElementById("studentDisplay");
+console.log("Student Display:");
 students.forEach(student => {
-  const p = document.createElement("p");
-  p.textContent = displayStudent(student);
-  studentDisplayDiv.appendChild(p);
+  console.log(displayStudent(student));
 });
